@@ -1,0 +1,484 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at center, #30291d 0%, #111 65%, #050505 100%);
+  color: #f5e4b8;
+  font-family: Georgia, serif;
+  text-align: center;
+}
+
+.gift-container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 18px 8px 45px;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.top-title {
+  color: #f5d98e;
+  font-size: 23px;
+  letter-spacing: 2px;
+  text-shadow: 0 0 12px #c89b38;
+  margin: 12px 0;
+  position: relative;
+  z-index: 12;
+  width: 100%;
+}
+
+.instruction {
+  color: #ead9ae;
+  font-size: 14px;
+  position: relative;
+  z-index: 12;
+  margin-bottom: 10px;
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+  height: min(52svh, 430px);
+  min-height: 350px;
+  margin: 10px auto 0;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.gift-box {
+  position: absolute;
+  width: 190px;
+  height: 145px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.box-body {
+  position: absolute;
+  bottom: 0;
+  width: 190px;
+  height: 115px;
+  border: 2px solid #d7ae54;
+  border-radius: 5px;
+  background: linear-gradient(110deg, #080808, #292319, #090909);
+  box-shadow: 0 0 20px #d6aa4d66, inset 0 0 18px #e5c46a22;
+}
+
+.box-ribbon {
+  position: absolute;
+  left: 78px;
+  top: 0;
+  height: 100%;
+  width: 30px;
+  background: linear-gradient(90deg, #997024, #f5d477, #997024);
+}
+
+.box-ribbon-horizontal {
+  position: absolute;
+  top: 47px;
+  width: 100%;
+  height: 21px;
+  background: linear-gradient(#997024, #f5d477, #997024);
+}
+
+.year {
+  position: absolute;
+  bottom: 7px;
+  left: 0;
+  width: 100%;
+  color: #ffe39a;
+  font-size: 24px;
+  font-weight: bold;
+  text-shadow: 0 0 7px #e3b64e;
+}
+
+.lid {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: -7px;
+  width: 204px;
+  height: 43px;
+  border: 2px solid #f4d47c;
+  border-radius: 5px;
+  background: linear-gradient(110deg, #997024, #f5d477, #a77b2c);
+  box-shadow: 0 0 15px #e8bd55;
+  transform-origin: left bottom;
+  transition: transform 1s ease;
+}
+
+.gift-box.open .lid {
+  transform: translate(-35px, -100px) rotate(-28deg);
+}
+
+.bow {
+  position: absolute;
+  left: 74px;
+  top: -27px;
+  width: 56px;
+  height: 38px;
+}
+
+.bow-loop {
+  position: absolute;
+  width: 32px;
+  height: 24px;
+  border: 5px solid #f5d77d;
+  border-radius: 50% 50% 10% 50%;
+}
+
+.bow-loop.left {
+  left: -7px;
+  transform: rotate(25deg);
+}
+
+.bow-loop.right {
+  right: -7px;
+  transform: scaleX(-1) rotate(25deg);
+}
+
+.bow-knot {
+  position: absolute;
+  left: 20px;
+  top: 12px;
+  width: 15px;
+  height: 13px;
+  background: #f5d77d;
+  border-radius: 4px;
+}
+
+/* MONEY CONTAINER */
+.money {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+}
+
+/* DECORATIVE MONEY NOTES */
+.note {
+  position: absolute;
+  left: 50%;
+  top: 84%;
+  width: 145px;
+  height: 84px;
+  border: 2px solid #d8c48a;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #dce8c7, #a8c59a 45%, #789b76);
+  color: #174b35;
+  box-shadow: 0 3px 10px #0009, inset 0 0 12px #ffffff55;
+  overflow: hidden;
+  opacity: 0;
+  transform: translate(-50%, 0) scale(.2);
+}
+
+.dollar-border {
+  position: absolute;
+  pointer-events: none;
+}
+
+.outer-border {
+  inset: 4px;
+  border: 1.5px solid #416c4d;
+}
+
+.inner-border {
+  inset: 8px;
+  border: 1px solid #648c66;
+}
+
+.dollar-top,
+.dollar-bottom {
+  position: absolute;
+  left: 13px;
+  right: 13px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 5px;
+  font-weight: bold;
+  color: #234c36;
+}
+
+.dollar-top {
+  top: 8px;
+}
+
+.dollar-bottom {
+  bottom: 8px;
+}
+
+.dollar-value {
+  position: absolute;
+  font-family: Georgia, serif;
+  font-size: 11px;
+  font-weight: bold;
+  color: #174b35;
+  z-index: 2;
+}
+
+.left-value {
+  left: 12px;
+  top: 25px;
+}
+
+.right-value {
+  right: 12px;
+  bottom: 24px;
+}
+
+.dollar-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 72px;
+  height: 49px;
+  transform: translate(-50%, -50%);
+  border: 1px solid #648c66;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #d4e2c8aa;
+}
+
+.dollar-symbol {
+  font-size: 28px;
+  line-height: 25px;
+  font-weight: bold;
+  color: #20563b;
+  text-shadow: 1px 1px 1px #fff;
+}
+
+.dollar-word {
+  font-size: 7px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.dollar-subtitle {
+  font-size: 4px;
+  letter-spacing: .5px;
+}
+
+.dollar-corner {
+  position: absolute;
+  font-weight: bold;
+  font-size: 9px;
+  color: #285b3e;
+}
+
+.top-left {
+  top: 15px;
+  left: 15px;
+}
+
+.top-right {
+  top: 15px;
+  right: 15px;
+}
+
+.bottom-left {
+  bottom: 15px;
+  left: 15px;
+}
+
+.bottom-right {
+  bottom: 15px;
+  right: 15px;
+}
+
+.gift-container.open .note {
+  animation: noteJourney 2.8s cubic-bezier(.2,.7,.3,1) forwards;
+  animation-delay: var(--delay);
+}
+
+@keyframes noteJourney {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(.2) rotate(0deg);
+  }
+
+  35% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--flight-x)), -270px)
+      scale(.85) rotate(var(--flight-rotation));
+  }
+
+  65% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--pile-x)), -145px)
+      scale(1) rotate(var(--rotation));
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--pile-x)), var(--pile-y))
+      scale(1) rotate(var(--rotation));
+  }
+}
+
+/* FLOWERS AND GOLD GARLANDS */
+.flowers {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+}
+
+.garland-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  opacity: 0;
+}
+
+.garland-line {
+  fill: none;
+  stroke: #d6a63d;
+  stroke-width: 2.5;
+  stroke-dasharray: 6 4;
+  filter: drop-shadow(0 0 3px #b98b30);
+}
+
+.gift-container.open .garland-svg {
+  animation: garlandRise 1.8s ease-out forwards;
+}
+
+@keyframes garlandRise {
+  from {
+    opacity: 0;
+    transform: translateY(100px) scale(.5);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.gold-flower {
+  position: absolute;
+  color: #f5cf62;
+  font-size: 18px;
+  line-height: 1;
+  text-shadow: 0 0 5px #dba72e, 0 0 10px #9b6d1c;
+  transform: translate(-50%, -50%);
+  animation: flowerSway 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes flowerSway {
+  from {
+    transform: translate(-50%, -50%) rotate(-15deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(15deg);
+  }
+}
+
+/* GREETING */
+.tap-text {
+  color: #f5d98d;
+  font-size: 14px;
+  letter-spacing: 2px;
+  margin: 12px auto 0;
+  position: relative;
+  z-index: 12;
+}
+
+.message {
+  position: relative;
+  z-index: 12;
+  width: 100%;
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 20px;
+  color: #f7e6bc;
+  background: #17130d;
+  border: 1px solid #b48a3b;
+  border-radius: 10px;
+  box-shadow: 0 0 18px #d1a34455;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1.2s ease, transform 1.2s ease;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.message h2 {
+  color: #f5d47c;
+  letter-spacing: 2px;
+}
+
+.message h1 {
+  color: #ffdf8a;
+  font-size: 25px;
+}
+
+.message p {
+  line-height: 1.7;
+}
+
+.message h3 {
+  color: #e8c36e;
+}
+
+.gift-container.open .message {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.gift-container.open .tap-text,
+.gift-container.open .instruction {
+  opacity: 0;
+}
+
+/* FIREWORKS */
+#fireworksCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 11;
+  pointer-events: none;
+}
+
+@media (max-width: 400px) {
+  .top-title {
+    font-size: 21px;
+  }
+
+  .scene {
+    height: 48svh;
+    min-height: 340px;
+  }
+
+  .note {
+    width: 135px;
+    height: 80px;
+  }
+
+  .message {
+    padding: 14px;
+  }
+}
