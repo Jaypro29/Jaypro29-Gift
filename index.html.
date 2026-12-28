@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jaypro29 Happy New Year 2027</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="gift-container" id="giftContainer">
+  <canvas id="fireworksCanvas"></canvas>
+
+  <h2 class="top-title">A SPECIAL GIFT FOR YOU</h2>
+  <p class="instruction">Tap the gift box to open your surprise!</p>
+
+  <div class="scene">
+    <div id="money" class="money"></div>
+    <div id="flowers" class="flowers"></div>
+
+    <div class="gift-box" id="giftBox" role="button"
+         tabindex="0" aria-label="Open your gift"
+         onclick="openGift()">
+      <div class="lid" id="lid">
+        <div class="bow">
+          <span class="bow-loop left"></span>
+          <span class="bow-loop right"></span>
+          <span class="bow-knot"></span>
+        </div>
+      </div>
+
+      <div class="box-body">
+        <div class="box-ribbon"></div>
+        <div class="box-ribbon-horizontal"></div>
+        <span class="year">2027</span>
+      </div>
+    </div>
+  </div>
+
+  <p class="tap-text" id="tapText">TAP TO OPEN 🎁</p>
+
+  <div class="message" id="message">
+    <h2>A SPECIAL GIFT FOR YOU</h2>
+    <h1>Happy New Year 2027! 🎆</h1>
+
+    <p>
+      May God grant you the very best in everything you do,
+      guide your steps, and bless your efforts with success. 🙏
+    </p>
+
+    <h3>You deserve this special gift!</h3>
+
+    <p>
+      May happiness, peace, and prosperity follow you
+      throughout the year.
+    </p>
+
+    <h3>With best wishes.</h3>
+    <h3>By Jaypro29</h3>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
