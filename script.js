@@ -1,4 +1,150 @@
 
+const moneyArea = document.getElementById("money");
+const flowersArea = document.getElementById("flowers");
+const giftBox = document.getElementById("giftBox");
+const giftContainer = document.getElementById("giftContainer");
+const canvas = document.getElementById("fireworksCanvas");
+const ctx = canvas.getContext("2d");
+
+let giftOpened = false;
+let audioContext = null;
+let masterVolume = null;
+let fireworksTimer = null;
+let particles = [];
+
+/* ABBA - START AT 00:44, PLAY ONCE */
+
+const abbaAudio = new Audio(
+  "https://files.catbox.moe/m1nvio.mp4"
+);
+
+abbaAudio.preload = "auto";
+abbaAudio.volume = 1.0;
+abbaAudio.loop = false;
+
+// Load music before the gift is opened
+abbaAudio.load();
+
+function playAbbaSong() {
+  const startAt = 44;
+
+  if (abbaAudio.readyState >= 1) {
+    // Seek to 00:44 BEFORE starting playback
+    abbaAudio.currentTime = startAt;
+
+    const playPromise = abbaAudio.play();
+
+    if (playPromise !== undefined) {
+      playPromise.catch(error => {
+        console.log("ABBA playback error:", error);
+      });
+    }
+
+  } else {
+    // Start loading playback from the user's tap.
+    // Jump to 00:44 as soon as metadata becomes available.
+    abbaAudio.addEventListener("loadedmetadata", function() {
+      abbaAudio.currentTime = startAt;
+    }, { once: true });
+
+    const playPromise = abbaAudio.play();
+
+    if (playPromise !== undefined) {
+      playPromise.catch(error => {
+        console.log("ABBA playback error:", error);
+      });
+    }
+  }
+}
+
+/* CREATE 56 GIFT NOTES */
+
+function createDollarNotes() {
+  moneyArea.innerHTML = "";
+
+  for (let i = 0; i < 56; i++) {
+    const note = document.createElement("div");
+    note.className = "note";
+
+    const column = i % 8;
+    const row = Math.floor(i / 8);
+
+    const pileX = (column - 3.5) * 18 + (row % 2) * 7;
+    const pileY = -185 + row * 13 + (column % 2) * 4;
+    const flightX = (column - 3.5) * 39 + (row % 2) * 15;
+
+    note.style.setProperty("--pile-x", pileX + "px");
+    note.style.setProperty("--pile-y", pileY + "px");
+    note.style.setProperty("--flight-x", flightX + "px");
+    note.style.setProperty("--flight-rotation", ((i * 17) % 50 - 25) + "deg");
+    note.style.setProperty("--rotation", ((i * 13) % 22 - 11) + "deg");
+    note.style.setProperty("--delay", (i * 0.035) + "s");
+
+    note.innerHTML = `
+      <div class="dollar-border outer-border"></div>
+      <div class="dollar-border inner-border"></div>
+
+      <div class="dollar-top">
+        <span>UNITED STATES STYLE</span>
+        <span>2027</span>
+      </div>
+
+      <span class="dollar-value left-value">$100</span>
+      <span class="dollar-value right-value">$100</span>
+
+      <div class="dollar-center">
+        <span class="dollar-symbol">$</span>
+        <span class="dollar-word">DOLLARS</span>
+        <span class="dollar-subtitle">SPECIAL GIFT</span>
+      </div>
+
+      <span class="dollar-corner top-left">$</span>
+      <span class="dollar-corner top-right">$</span>
+      <span class="dollar-corner bottom-left">$</span>
+      <span class="dollar-corner bottom-right">$</span>
+
+      <div class="dollar-bottom">
+        <span>GIFT EDITION</span>
+        <span>NOT LEGAL TENDER</span>
+      </div>
+    `;
+
+    moneyArea.appendChild(note);
+  }
+}
+
+/* CREATE 30 FLOWERS AND GOLDEN GARLANDS */
+
+function createFlowers() {
+  flowersArea.innerHTML = "";
+
+  const svg = document.createElementNS(
+    "http://www.w3.org/2000/svg",
+    "svg"
+  );
+
+  svg.setAttribute("viewBox", "0 0 650 520");
+  svg.setAttribute("preserveAspectRatio", "none");
+  svg.classList.add("garland-svg");
+
+  const paths = [
+    "M0 180 Q160 20 325 170 T650 150",
+    "M0 290 Q160 130 325 280 T650 260",
+    "M0 390 Q160 230 325 380 T650 360"
+  ];
+
+  paths.forEach(d => {
+    const path = document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "path"
+    );
+
+    path.setAttribute("d", d);
+    path.setAttribute("class", "garland-line");
+    svg.appendChild(path);
+  });
+
+  flowersArea.appendChild(svg);
 
   for (let i = 0; i < 30; i++) {
     const flower = document.createElement("span");
@@ -96,10 +242,15 @@ function playNoise(
   const gain = audioContext.createGain();
 
   source.buffer = buffer;
+
   filter.type = "lowpass";
   filter.frequency.value = filterFrequency;
 
-  gain.gain.setValueAtTime(volume, audioContext.currentTime);
+  gain.gain.setValueAtTime(
+    volume,
+    audioContext.currentTime
+  );
+
   gain.gain.exponentialRampToValueAtTime(
     0.001,
     audioContext.currentTime + duration
@@ -159,7 +310,7 @@ function launchFirework() {
     "#ffd76a",
     "#ff9f43",
     "#ffffff",
-    "#ff5e7e",
+    "#fff5e7",
     "#8be9fd"
   ];
 
